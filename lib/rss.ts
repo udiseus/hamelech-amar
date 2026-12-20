@@ -5,7 +5,7 @@ import Parser from 'rss-parser'
 // Nitter instances are kept as fallback — many block cloud IPs but some don't.
 const RSS_SOURCES = [
   'https://nitter.meowing.monster/BarakRavid/rss',
-  'https://goyimx.com/BarakRavid/rss',
+  'https://nitter.netbub.com/BarakRavid/rss',
   'https://nitter.kareem.one/BarakRavid/rss',
   'https://shitter.thepixora.com/BarakRavid/rss',
   'https://rsshub.app/twitter/user/BarakRavid',

@@ -15,9 +15,9 @@ export const dynamic = 'force-dynamic'
 function getMoodColor(latestTweetDate: string | null): string {
   if (!latestTweetDate) return '#b08010'
   const days = Math.floor((Date.now() - new Date(latestTweetDate).getTime()) / 86400000)
-  if (days === 0)  return '#ef4444'
-  if (days <= 2)   return '#f97316'
-  if (days <= 7)   return '#d97706'
+  if (days === 0)  return '#e2001a'
+  if (days <= 2)   return '#e2001a'
+  if (days <= 7)   return '#e2001a'
   if (days <= 14)  return '#6366f1'
   if (days <= 30)  return '#8b5cf6'
   return '#b08010'

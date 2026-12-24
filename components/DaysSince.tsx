@@ -28,9 +28,9 @@ function calcDaysSince(iso: string): { days: number; label: string } {
 }
 
 function getMood(days: number): { color: string; mood: string } {
-  if (days === 0)  return { color: '#ef4444', mood: 'המלך דיבר היום' }
-  if (days <= 2)   return { color: '#f97316', mood: 'המלך דיבר לאחרונה' }
-  if (days <= 7)   return { color: '#d97706', mood: 'שקט חשוד' }
+  if (days === 0)  return { color: '#e2001a', mood: 'המלך דיבר היום' }
+  if (days <= 2)   return { color: '#e2001a', mood: 'המלך דיבר לאחרונה' }
+  if (days <= 7)   return { color: '#e2001a', mood: 'שקט חשוד' }
   if (days <= 14)  return { color: '#6366f1', mood: 'המלך ישן' }
   if (days <= 30)  return { color: '#8b5cf6', mood: 'כבר מאובק קצת' }
   return           { color: '#b08010',        mood: 'המלך בחופשה' }

@@ -261,8 +261,8 @@ body {
 .lead-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .lead-more { position: relative; z-index: 2; font-weight: 700; color: #e2001a; cursor: pointer; }
 .news .grid:has(.lead-more[aria-expanded='true']) > aside { align-self: start; }
-/* month divider: red "=" mark, title, chevron, then a grey rule to the end of the row */
-.month { display: flex; align-items: center; gap: 8px; margin: 28px 0 14px; font-size: 22px; font-weight: 700; color: #e2001a; }
-.month::before { content: ''; width: 26px; height: 7px; border-block: 5px solid; box-sizing: content-box; }
+/* month divider: two upright red bars, title, chevron, then a grey rule to the end of the row */
+.month { display: flex; align-items: center; gap: 6px; margin: 28px 0 14px; font-size: 22px; font-weight: 700; color: #e2001a; }
+.month::before { content: ''; width: 3px; height: 22px; border-inline: 4px solid; box-sizing: content-box; }
 .month::after { content: ''; flex: 1; height: 3px; background: #c9ced6; margin-inline-start: 4px; }
 .month i { width: 9px; height: 9px; border-left: 3px solid; border-bottom: 3px solid; transform: rotate(45deg); }

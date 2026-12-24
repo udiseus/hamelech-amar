@@ -35,7 +35,6 @@ app/
     subscribe/          — POST /api/subscribe — רישום subscriber
     tweets/             — GET  /api/tweets — שולף tweets מ-Supabase
     unsubscribe/        — GET  /api/unsubscribe?email=...
-    send-test/          — GET  /api/send-test — בדיקת שליחת מייל התראה לבעל האתר (dev only)
     send-notification/  — GET  /api/send-notification?count=N — שליחת עדכון ידנית למנויים
     debug-rss/          — GET  /api/debug-rss — בדיקת כל מקורות ה-RSS (dev only)
 
@@ -200,7 +199,7 @@ export async function GET() {
 ## איך שולחים מייל עדכון ידנית למנויים
 
 ```bash
-curl "https://hamelech-amar.vercel.app/api/send-notification?count=45"
+curl -H "Authorization: Bearer YOUR_CRON_SECRET" "https://hamelech-amar.vercel.app/api/send-notification?count=45"
 # משלח לכל המנויים המאושרים — {"sent":4, "tweet_id":"...", ...}
 ```
 
@@ -286,7 +285,6 @@ Nitter instances שסורקים את @BarakRavid:
 | טיימליין ציוצים (Heebo font) | components/Timeline.tsx |
 | הרשמה + אישור במייל | app/api/subscribe/, app/api/confirm/, lib/email.ts |
 | התראה לבעל האתר על מנוי חדש | sendOwnerNotification() ב-lib/email.ts |
-| בדיקת מייל התראה | GET /api/send-test |
 | סריקת RSS אוטומטית (cron יומי 12:00) | app/api/cron/, lib/rss.ts |
 | שליחת מייל לכל המנויים על ציוץ חדש | sendNewTweetNotification() ב-lib/email.ts |
 | שליחת עדכון ידנית למנויים | GET /api/send-notification?count=N |

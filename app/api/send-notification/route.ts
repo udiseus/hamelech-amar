@@ -6,6 +6,12 @@ import { sendNewTweetNotification } from '@/lib/email'
 // Sends email notification for a tweet by count_number.
 // Use this to manually notify subscribers when a tweet was added directly to DB.
 export async function GET(req: NextRequest) {
+  // emails every subscriber, so it stays closed when the secret is missing
+  const secret = process.env.CRON_SECRET
+  if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
   const { searchParams } = new URL(req.url)
   const count = parseInt(searchParams.get('count') ?? '0')
 

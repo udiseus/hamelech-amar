@@ -3,7 +3,7 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'טראמפ אמר לו. שוב. — הߞונה הרשמי',
+  title: 'טראמפ אמר לו. שוב. — המונה הרשמי',
   description: 'אנחנו כאן כדי לוודא שאף "אמר לי" לא ילך לאיבוד בדפי ההיסטוריה.',
   openGraph: {
     title: 'טראמפ אמר לו. שוב.',

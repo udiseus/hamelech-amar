@@ -6,6 +6,7 @@ import LastTweet from '@/components/LastTweet'
 import SubscribeBox from '@/components/SubscribeBox'
 import Timeline from '@/components/Timeline'
 import type { MatchedTweet } from '@/lib/supabase'
+import { assignPhotos } from '@/lib/photos'
 import LiveRefresh from '@/components/LiveRefresh'
 import ShareButtons from '@/components/ShareButtons'
 
@@ -172,8 +173,8 @@ const moodColor = getMoodColor(latestTweet?.created_at ?? null)
       {/* ══════════════════════════════════════
           PAGE CONTENT
       ══════════════════════════════════════ */}
-      <div style={{ padding: '2.5rem 1rem 0' }}>
-      <div id="content" className="max-w-2xl mx-auto flex flex-col gap-6">
+      <div className="news" style={{ padding: '2rem 1rem 0' }}>
+      <div id="content" className="max-w-5xl mx-auto flex flex-col gap-6">
 
         {/* Banners */}
         {params.confirmed === 'true' && (
@@ -195,20 +196,20 @@ const moodColor = getMoodColor(latestTweet?.created_at ?? null)
           </div>
         )}
 
-        {/* Counter */}
-        <Counter count={totalCount} updatedAt="עכשיו" color={moodColor} />
-
-        {/* Share */}
-        <ShareButtons count={totalCount} />
-
-        {/* Days since */}
-        <DaysSince latestTweetDate={latestTweet?.created_at ?? null} totalCount={totalCount} />
-
-        {/* Last tweet — pull quote */}
-        <LastTweet tweet={latestTweet} />
-
-        {/* ── Subscribe CTA ── */}
-        <SubscribeBox />
+        {/* Front page: lead story + sidebar */}
+        <div className="grid gap-4 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <LastTweet tweet={latestTweet} photo={assignPhotos(archive).get(latestTweet?.count_number ?? 0)} />
+          </div>
+          <aside className="flex flex-col gap-3">
+            <div className="side-stats">
+            <Counter count={totalCount} updatedAt="עכשיו" color={moodColor} />
+            <DaysSince latestTweetDate={latestTweet?.created_at ?? null} totalCount={totalCount} />
+            </div>
+            <SubscribeBox />
+            <ShareButtons count={totalCount} />
+          </aside>
+        </div>
 
         {/* Timeline */}
         <Suspense fallback={null}>

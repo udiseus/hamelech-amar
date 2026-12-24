@@ -47,15 +47,9 @@ export default function SubscribeBox() {
   }
 
   return (
-    <section className="card" style={{ textAlign: 'center' }}>
+    <section className="card side-box">
 
-      <h2 className="font-title" style={{
-        fontSize: 'clamp(22px, 5vw, 30px)',
-        fontWeight: 700,
-        color: 'var(--text-main)',
-        letterSpacing: '-0.02em',
-        marginBottom: '0.5rem',
-      }}>
+      <h2>
         רוצה לדעת כשהמלך אומר לו שוב?
       </h2>
 
@@ -101,9 +95,9 @@ export default function SubscribeBox() {
               disabled={status === 'loading'}
               className="input-field"
               style={{
-                flex: '1 1 220px',
+                flex: '1 1 140px',
                 borderRadius: 12,
-                padding: '12px 16px',
+                padding: '8px 12px',
                 fontSize: 15,
                 background: 'rgba(255,255,255,0.92)',
                 border: '1.5px solid rgba(14,30,54,0.18)',
@@ -126,7 +120,7 @@ export default function SubscribeBox() {
           )}
 
           <p style={{
-            marginTop: 12,
+            marginTop: 8,
             fontSize: 12,
             color: 'var(--text-muted)',
             fontFamily: 'Heebo, sans-serif',
@@ -138,9 +132,9 @@ export default function SubscribeBox() {
           </p>
 
           <div style={{
-            marginTop: '1.2rem',
+            marginTop: 8,
             borderTop: '1px solid rgba(14,30,54,0.08)',
-            paddingTop: '1rem',
+            paddingTop: 6,
           }}>
             {!showUnsub ? (
               <button

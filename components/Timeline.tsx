@@ -1,21 +1,24 @@
 import type { MatchedTweet } from '@/lib/supabase'
 import { assignPhotos } from '@/lib/photos'
 
-function formatDate(iso: string): string {
+export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('he-IL', {
     day: 'numeric', month: 'long', year: 'numeric',
     timeZone: 'Asia/Jerusalem',
   })
 }
 
-function formatTime(iso: string): string {
+export function formatTime(iso: string): string {
   return new Date(iso).toLocaleTimeString('he-IL', {
     hour: '2-digit', minute: '2-digit',
     timeZone: 'Asia/Jerusalem',
   })
 }
 
-function isHebrew(text: string): boolean {
+// links only clutter a headline; the whole card already opens the tweet
+export const headline = (text: string) => text.replace(/https?:\/\/\S+/g, '').trim()
+
+export function isHebrew(text: string): boolean {
   const hebrewCount = (text.match(/[א-ת]/g) || []).length
   const latinCount  = (text.match(/[a-zA-Z]/g) || []).length
   return hebrewCount >= latinCount
@@ -27,17 +30,30 @@ const BADGES: [RegExp, string][] = [
   [/\bexclusive\b|(?<![א-ת])בלעדי(?![א-ת])/i, 'בלעדי'],
 ]
 
+export function Cover({ tweet, src, tag }: { tweet: MatchedTweet; src?: string; tag?: string }) {
+  return (
+    <div className="tweet-cover">
+      <img src={src} alt="" loading="lazy" />
+      <span className="tweet-id"><i aria-hidden="true">✆</i>שיחה <b className="font-title">#{tweet.count_number}</b></span>
+      <div className="tweet-tags">
+        {tag && <span>{tag}</span>}
+        {BADGES.filter(([re]) => re.test(tweet.text)).map(([, label]) => <span key={label}>{label}</span>)}
+      </div>
+    </div>
+  )
+}
+
 export default function Timeline({ tweets }: { tweets: MatchedTweet[] }) {
-  if (tweets.length === 0) return null
+  if (tweets.length < 2) return null
 
   const photos = assignPhotos(tweets)
 
   return (
     <section id="all-quotes" className="feed fade-in-up" style={{ animationDelay: '0.4s' }}>
-      <h2 className="font-title feed-heading">כל הפעמים שהמלך אמר</h2>
+      <h2 className="feed-heading">כל הפעמים שהמלך אמר</h2>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {tweets.map((tweet, i) => (
+        {tweets.slice(1).map(tweet => ( // tweets[0] is the lead story (LastTweet)
           <a
             key={tweet.tweet_id}
             href={tweet.url}
@@ -45,17 +61,10 @@ export default function Timeline({ tweets }: { tweets: MatchedTweet[] }) {
             rel="noopener noreferrer"
             className="tweet-card"
           >
-            <div className="tweet-cover">
-              <img src={photos.get(tweet.count_number)} alt="" loading="lazy" />
-              <span className="tweet-id"><i aria-hidden="true">✆</i>שיחה <b className="font-title">#{tweet.count_number}</b></span>
-              <div className="tweet-tags">
-                {i === 0 && <span>האחרון</span>}
-                {BADGES.filter(([re]) => re.test(tweet.text)).map(([, label]) => <span key={label}>{label}</span>)}
-              </div>
-            </div>
+            <Cover tweet={tweet} src={photos.get(tweet.count_number)} />
 
             <p dir={isHebrew(tweet.text) ? 'rtl' : 'ltr'} className="tweet-text line-clamp-5">
-              {tweet.text}
+              {headline(tweet.text)}
             </p>
 
             <div className="tweet-meta">

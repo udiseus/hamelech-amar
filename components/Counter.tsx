@@ -54,65 +54,14 @@ export default function Counter({ count, updatedAt, color }: CounterProps) {
   const activeColor = color ?? 'var(--gold)'
 
   return (
-    <section
-      className="card text-center fade-in-up"
-      style={{
-        animationDelay: '0.1s',
-        padding: '2rem 1.5rem 1.5rem',
-        borderTop: `3px solid ${activeColor}`,
-        borderRadius: '0 0 16px 16px',
-        /* override top radius so the gold rule meets the corners cleanly */
-        borderTopLeftRadius: 0,
-        borderTopRightRadius: 0,
-      }}
-    >
-      <p style={{
-        fontFamily: 'Heebo, sans-serif',
-        fontWeight: 400,
-        fontSize: 'clamp(15px, 3vw, 17px)',
-        color: 'var(--text-muted)',
-        letterSpacing: '0.01em',
-        marginBottom: '0.1rem',
-      }}>
-        ברק רביד כתב &ldquo;טראמפ אמר לי&rdquo; כבר
-      </p>
-
-      <div className={pop ? 'count-pop' : ''} style={{ lineHeight: 1, margin: '0.1rem 0' }}>
-        <span
-          className="font-title"
-          style={{
-            fontSize: 'clamp(100px, 22vw, 164px)',
-            fontWeight: 900,
-            color: activeColor,
-            lineHeight: 1,
-            textShadow: `0 0 40px ${activeColor}33`,
-            display: 'block',
-          }}
-        >
-          {displayCount}
-        </span>
+    <section className="card side-box fade-in-up">
+      <h2>המונה</h2>
+      <p>ברק רביד כתב &ldquo;טראמפ אמר לי&rdquo; כבר</p>
+      <div className={pop ? 'count-pop' : ''}>
+        <span className="font-title side-number" style={{ color: activeColor }}>{displayCount}</span>
       </div>
-
-      <p className="font-title" style={{
-        fontSize: 'clamp(22px, 5vw, 30px)',
-        fontWeight: 700,
-        color: 'var(--text-main)',
-        marginBottom: '1.1rem',
-        marginTop: '0.1rem',
-        letterSpacing: '-0.01em',
-      }}>
-        פעמים
-      </p>
-
-      <p style={{
-        fontSize: 12,
-        color: 'var(--text-muted)',
-        fontFamily: 'Heebo, sans-serif',
-        fontWeight: 300,
-        letterSpacing: '0.02em',
-      }}>
-        נבדק לאחרונה: {formatUpdatedAt(updatedAt)}
-      </p>
+      <p className="font-title side-strong">פעמים</p>
+      <small>נבדק לאחרונה: {formatUpdatedAt(updatedAt)}</small>
     </section>
   )
 }

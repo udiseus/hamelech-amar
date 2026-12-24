@@ -26,7 +26,7 @@ async function getData() {
   const supabase = getSupabase()
   const [countResult, archiveResult] = await Promise.all([
     supabase.from('matched_tweets').select('*').order('count_number', { ascending: false }).limit(1).single(),
-    supabase.from('matched_tweets').select('*').order('count_number', { ascending: false }).limit(50),
+    supabase.from('matched_tweets').select('*').order('count_number', { ascending: false }).limit(500),
   ])
   const latestTweet: MatchedTweet | null = countResult.data ?? null
   const totalCount = latestTweet?.count_number ?? 0

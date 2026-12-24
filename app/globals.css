@@ -172,3 +172,63 @@ body {
   .card, .card:hover { transition: none; transform: none; }
   .btn-primary { transition: background 0.1s ease; }
 }
+
+/* ─── Feed ─── */
+/* wider than the text column; align-self centers the overflow */
+.feed { width: min(64rem, calc(100vw - 2rem)); align-self: center; }
+.feed-heading {
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+.tweet-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.tweet-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.tweet-cover { position: relative; aspect-ratio: 16 / 10; background: #0d2a55; color: #fff; }
+.tweet-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tweet-id {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 14px;
+  padding-right: 5px;
+  border-radius: 999px;
+  background: rgba(10,22,40,0.85);
+  font-size: 13px;
+}
+.tweet-id i { width: 26px; height: 26px; border-radius: 50%; background: #25b35a; display: grid; place-items: center; font-style: normal; }
+.tweet-id b { direction: ltr; font-size: 24px; font-weight: 900; }
+.tweet-tags { position: absolute; right: 0; top: 0; display: flex; gap: 2px; }
+.tweet-tags span { background: #e2001a; font-size: 13px; font-weight: 700; padding: 1px 10px; }
+.feed-credit { margin-top: 12px; text-align: center; font-size: 11px; color: var(--text-muted); }
+.tweet-text {
+  margin: 12px 14px 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.tweet-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tweet-card, .tweet-card:hover { transition: none; transform: none; }
+}

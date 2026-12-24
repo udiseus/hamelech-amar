@@ -1,4 +1,5 @@
 import type { MatchedTweet } from '@/lib/supabase'
+import LeadText from '@/components/LeadText'
 import { Cover, formatDate, formatTime, headline, isHebrew } from '@/components/Timeline'
 
 export default function LastTweet({ tweet, photo }: { tweet: MatchedTweet | null; photo?: string }) {
@@ -6,17 +7,17 @@ export default function LastTweet({ tweet, photo }: { tweet: MatchedTweet | null
 
   return (
     <article className="lead fade-in-up">
-      <a href={tweet.url} target="_blank" rel="noopener noreferrer" className="tweet-card">
+      <div className="tweet-card">
         <Cover tweet={tweet} src={photo} tag="האחרון" />
         <div className="lead-body">
-          <span className="lead-kicker">הפעם האחרונה שהמלך אמר</span>
-          <p dir={isHebrew(tweet.text) ? 'rtl' : 'ltr'} className="font-title lead-headline">{headline(tweet.text)}</p>
+          <h2 className="lead-title">הפעם האחרונה שהמלך אמר לברק</h2>
+          <LeadText key={tweet.tweet_id} text={headline(tweet.text)} dir={isHebrew(tweet.text) ? 'rtl' : 'ltr'} />
         </div>
         <div className="tweet-meta">
           <span><b>ברק רביד</b> · {formatDate(tweet.created_at)} · {formatTime(tweet.created_at)}</span>
-          <span>לציוץ ↗</span>
+          <a href={tweet.url} target="_blank" rel="noopener noreferrer" className="lead-link">לציוץ ↗</a>
         </div>
-      </a>
+      </div>
     </article>
   )
 }

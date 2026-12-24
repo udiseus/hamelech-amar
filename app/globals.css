@@ -242,8 +242,8 @@ body {
 .side-strong { font-size: 19px; font-weight: 700; }
 .lead .tweet-cover { aspect-ratio: 16 / 9; }
 .lead-body { padding: 14px 18px 0; }
-.lead-kicker { font-size: 13px; font-weight: 700; color: #e2001a; }
-.lead-headline { font-size: clamp(22px, 3.2vw, 32px); font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; }
+.news h2.lead-title { font-size: clamp(24px, 3vw, 32px); line-height: 1.25; padding-bottom: 8px; margin-bottom: 10px; }
+.lead-text { font-size: clamp(17px, 1.8vw, 20px); font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
 .side-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .side-stats h2 { min-height: 46px; }
 .side-stats p { font-size: 13px; }
@@ -256,3 +256,8 @@ body {
   .lead .tweet-cover img { position: absolute; inset: 0; }
   .news aside > .card:last-of-type { flex: 1; }
 }
+/* the whole lead card opens the tweet; the "עוד" button sits above that link */
+.lead .tweet-card { position: relative; }
+.lead-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.lead-more { position: relative; z-index: 2; font-weight: 700; color: #e2001a; cursor: pointer; }
+.news .grid:has(.lead-more[aria-expanded='true']) > aside { align-self: start; }

@@ -264,5 +264,5 @@ body {
 /* month divider: two upright red bars, title, chevron, then a grey rule to the end of the row */
 .month { display: flex; align-items: center; gap: 6px; margin: 28px 0 14px; font-size: 22px; font-weight: 700; color: #e2001a; }
 .month::before { content: ''; width: 3px; height: 22px; border-inline: 4px solid; box-sizing: content-box; }
-.month::after { content: ''; flex: 1; height: 3px; background: #c9ced6; margin-inline-start: 4px; }
+.month::after { content: ''; flex: 1; height: 3px; background: #e2001a; margin-inline-start: 4px; }
 .month i { width: 9px; height: 9px; border-left: 3px solid; border-bottom: 3px solid; transform: rotate(45deg); }
